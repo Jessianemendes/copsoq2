@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>COPSOQ II — Fatores de Risco Psicossocial</title>
 <style>
+/* ── TELA ───────────────────────────────────────────── */
 *{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;min-height:100vh;}
 table{border-collapse:collapse;width:100%;}
@@ -20,488 +21,320 @@ tbody tr:nth-child(even){background:#f8fafc;}
 .btn-green{background:#22c55e;color:white;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;}
 .btn-red{background:rgba(239,68,68,.8);color:white;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12px;}
 .btn-ai{background:#7c3aed;color:white;border:none;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;}
+.btn-pdf{background:#0f766e;color:white;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;}
 select{padding:7px 12px;border-radius:8px;border:1px solid #ddd;font-size:13px;cursor:pointer;}
 ::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:3px;}
-
-/* Modal */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px;}
 .modal{background:white;border-radius:16px;padding:28px;width:100%;max-width:540px;box-shadow:0 8px 40px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto;}
 .modal h2{color:#1e3a5f;margin-bottom:10px;font-size:17px;}
 .modal textarea{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:8px;font-size:12px;font-family:monospace;resize:vertical;outline:none;background:#f8fafc;color:#333;}
-.modal textarea:focus{border-color:#7c3aed;}
 .btn-purple{background:#7c3aed;color:white;border:none;padding:9px 20px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;}
 .btn-ghost{background:transparent;color:#666;border:1px solid #ddd;padding:9px 20px;border-radius:8px;cursor:pointer;font-size:13px;}
 .copy-ok{background:#dcfce7;color:#166534;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;display:inline-block;margin-top:8px;}
+#relatorio-pdf{display:none;}
+
+/* ── PRINT ──────────────────────────────────────────── */
+@media print{
+  body>*:not(#relatorio-pdf){display:none!important;}
+  #relatorio-pdf{display:block!important;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  #relatorio-pdf{font-family:'Segoe UI',Arial,sans-serif;font-size:10pt;color:#111;background:white;}
+  .p-page{page-break-after:always;padding:16mm 14mm 12mm;min-height:100vh;}
+  .p-page:last-child{page-break-after:auto;}
+  .p-header{background:#1e3a5f;color:white;padding:12px 16px;border-radius:6px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;}
+  .p-header h1{font-size:14pt;font-weight:800;margin:0 0 2px;}
+  .p-header p{font-size:8pt;opacity:.85;margin:0;}
+  .p-meta{text-align:right;font-size:8pt;opacity:.85;}
+  .p-section{margin-bottom:14px;}
+  .p-section-title{font-size:9.5pt;font-weight:700;color:#1e3a5f;border-bottom:2px solid #1e3a5f;padding-bottom:3px;margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px;}
+  .p-dom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;}
+  .p-dom-card{border-radius:5px;overflow:hidden;border:1px solid #e2e8f0;}
+  .p-dom-card-head{padding:6px 8px;color:white;}
+  .p-dom-label{font-size:6.5pt;opacity:.9;margin-bottom:2px;font-weight:600;}
+  .p-dom-avg{font-size:13pt;font-weight:800;line-height:1;color:white;}
+  .p-dom-card-body{padding:4px 8px;font-size:7pt;color:#444;display:flex;justify-content:space-between;}
+  .p-table{width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:10px;}
+  .p-table th{background:#1e3a5f;color:white;padding:5px 8px;text-align:left;font-size:8pt;}
+  .p-table th.c{text-align:center;}
+  .p-table td{padding:5px 8px;border-bottom:1px solid #e2e8f0;}
+  .p-table td.c{text-align:center;}
+  .p-table tr:nth-child(even){background:#f8fafc;}
+  .p-badge{padding:2px 7px;border-radius:20px;font-size:7.5pt;font-weight:700;color:white;display:inline-block;}
+  .p-fav{background:#22c55e;}.p-int{background:#f59e0b;}.p-ris{background:#ef4444;}
+  .p-bar-wrap{margin-bottom:6px;}
+  .p-bar-label{font-size:7.5pt;color:#333;margin-bottom:2px;font-weight:600;}
+  .p-bar-track{display:flex;height:13px;border-radius:3px;overflow:hidden;background:#e2e8f0;}
+  .p-bar-f{background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:7pt;color:white;font-weight:700;}
+  .p-bar-i{background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:7pt;color:white;font-weight:700;}
+  .p-bar-r{background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:7pt;color:white;font-weight:700;}
+  .p-legend{display:flex;gap:12px;font-size:7.5pt;margin-top:7px;}
+  .p-setor-block{margin-bottom:12px;border:1px solid #e2e8f0;border-radius:5px;overflow:hidden;}
+  .p-setor-head{background:#f1f5f9;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;}
+  .p-setor-head h3{font-size:9pt;color:#1e3a5f;font-weight:700;margin:0;}
+  .p-setor-head span{font-size:8pt;color:#888;}
+  .p-comentario{padding:5px 8px;border-left:3px solid #c4b5fd;margin-bottom:3px;font-size:8pt;line-height:1.5;background:#faf5ff;}
+  .p-footer{font-size:7pt;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:7px;margin-top:14px;display:flex;justify-content:space-between;}
+  .t-fav{color:#16a34a;font-weight:700;}
+  .t-int{color:#d97706;font-weight:700;}
+  .t-ris{color:#dc2626;font-weight:700;}
+  @page{size:A4;margin:8mm;}
+}
 </style>
 </head>
 <body>
+<div id="relatorio-pdf"></div>
 <div id="app"></div>
-
 <script>
-const Q = [
-  {n:1, dom:"Exigências Laborais", dim:"Exigências quantitativas", inv:false},
-  {n:2, dom:"Exigências Laborais", dim:"Exigências quantitativas", inv:false},
-  {n:3, dom:"Exigências Laborais", dim:"Ritmo de trabalho", inv:false},
-  {n:4, dom:"Exigências Laborais", dim:"Exigências Cognitivas", inv:false},
-  {n:5, dom:"Exigências Laborais", dim:"Exigências Cognitivas", inv:false},
-  {n:6, dom:"Exigências Laborais", dim:"Exigências emocionais", inv:false},
-  {n:7, dom:"Organização do Trabalho e Conteúdo", dim:"Influência do Trabalho", inv:true},
-  {n:8, dom:"Organização do Trabalho e Conteúdo", dim:"Possibilidade de Desenvolvimento", inv:true},
-  {n:9, dom:"Organização do Trabalho e Conteúdo", dim:"Possibilidade de Desenvolvimento", inv:true},
-  {n:10,dom:"Relações sociais e liderança", dim:"Previsibilidade", inv:true},
-  {n:11,dom:"Relações sociais e liderança", dim:"Previsibilidade", inv:true},
-  {n:12,dom:"Relações sociais e liderança", dim:"Transparência do Papel Laboral", inv:true},
-  {n:13,dom:"Relações sociais e liderança", dim:"Reconhecimento", inv:true},
-  {n:14,dom:"Relações sociais e liderança", dim:"Reconhecimento", inv:true},
-  {n:15,dom:"Relações sociais e liderança", dim:"Suporte social de superiores", inv:true},
-  {n:16,dom:"Valores no Local de Trabalho", dim:"Sentido de pertença à comunidade", inv:true},
-  {n:17,dom:"Relações sociais e liderança", dim:"Qualidade da liderança", inv:true},
-  {n:18,dom:"Relações sociais e liderança", dim:"Qualidade da liderança", inv:true},
-  {n:19,dom:"Valores no Local de Trabalho", dim:"Confiança Vertical", inv:true},
-  {n:20,dom:"Valores no Local de Trabalho", dim:"Confiança Vertical", inv:true},
-  {n:21,dom:"Valores no Local de Trabalho", dim:"Justiça Organizacional", inv:true},
-  {n:22,dom:"Valores no Local de Trabalho", dim:"Justiça Organizacional", inv:true},
-  {n:23,dom:"Personalidade", dim:"Autoeficácia", inv:true},
-  {n:24,dom:"Organização do Trabalho e Conteúdo", dim:"Significado do Trabalho", inv:true},
-  {n:25,dom:"Organização do Trabalho e Conteúdo", dim:"Significado do Trabalho", inv:true},
-  {n:26,dom:"Organização do Trabalho e Conteúdo", dim:"Compromisso face ao Local de Trabalho", inv:true},
-  {n:27,dom:"Interface Trabalho-Indivíduo", dim:"Satisfação com o trabalho", inv:true},
-  {n:28,dom:"Interface Trabalho-Indivíduo", dim:"Insegurança", inv:false},
-  {n:29,dom:"Saúde e Bem-Estar", dim:"Auto Avaliação da Saúde", inv:true},
-  {n:30,dom:"Interface Trabalho-Indivíduo", dim:"Conflito Trabalho-Família", inv:false},
-  {n:31,dom:"Interface Trabalho-Indivíduo", dim:"Conflito Trabalho-Família", inv:false},
-  {n:32,dom:"Saúde e Bem-Estar", dim:"Problema de sono", inv:false},
-  {n:33,dom:"Saúde e Bem-Estar", dim:"Burnout", inv:false},
-  {n:34,dom:"Saúde e Bem-Estar", dim:"Burnout", inv:false},
-  {n:35,dom:"Saúde e Bem-Estar", dim:"Stress", inv:false},
-  {n:36,dom:"Saúde e Bem-Estar", dim:"Stress", inv:false},
-  {n:37,dom:"Saúde e Bem-Estar", dim:"Sintomas Depressivos", inv:false},
-  {n:38,dom:"Comportamento Ofensivo", dim:"Comportamento Ofensivo", inv:false},
-  {n:39,dom:"Comportamento Ofensivo", dim:"Comportamento Ofensivo", inv:false},
-  {n:40,dom:"Comportamento Ofensivo", dim:"Comportamento Ofensivo", inv:false},
-  {n:41,dom:"Comportamento Ofensivo", dim:"Comportamento Ofensivo", inv:false},
+const Q=[
+  {n:1,dom:"Exigências Laborais",dim:"Exigências quantitativas",inv:false},
+  {n:2,dom:"Exigências Laborais",dim:"Exigências quantitativas",inv:false},
+  {n:3,dom:"Exigências Laborais",dim:"Ritmo de trabalho",inv:false},
+  {n:4,dom:"Exigências Laborais",dim:"Exigências Cognitivas",inv:false},
+  {n:5,dom:"Exigências Laborais",dim:"Exigências Cognitivas",inv:false},
+  {n:6,dom:"Exigências Laborais",dim:"Exigências emocionais",inv:false},
+  {n:7,dom:"Organização do Trabalho e Conteúdo",dim:"Influência do Trabalho",inv:true},
+  {n:8,dom:"Organização do Trabalho e Conteúdo",dim:"Possibilidade de Desenvolvimento",inv:true},
+  {n:9,dom:"Organização do Trabalho e Conteúdo",dim:"Possibilidade de Desenvolvimento",inv:true},
+  {n:10,dom:"Relações sociais e liderança",dim:"Previsibilidade",inv:true},
+  {n:11,dom:"Relações sociais e liderança",dim:"Previsibilidade",inv:true},
+  {n:12,dom:"Relações sociais e liderança",dim:"Transparência do Papel Laboral",inv:true},
+  {n:13,dom:"Relações sociais e liderança",dim:"Reconhecimento",inv:true},
+  {n:14,dom:"Relações sociais e liderança",dim:"Reconhecimento",inv:true},
+  {n:15,dom:"Relações sociais e liderança",dim:"Suporte social de superiores",inv:true},
+  {n:16,dom:"Valores no Local de Trabalho",dim:"Sentido de pertença à comunidade",inv:true},
+  {n:17,dom:"Relações sociais e liderança",dim:"Qualidade da liderança",inv:true},
+  {n:18,dom:"Relações sociais e liderança",dim:"Qualidade da liderança",inv:true},
+  {n:19,dom:"Valores no Local de Trabalho",dim:"Confiança Vertical",inv:true},
+  {n:20,dom:"Valores no Local de Trabalho",dim:"Confiança Vertical",inv:true},
+  {n:21,dom:"Valores no Local de Trabalho",dim:"Justiça Organizacional",inv:true},
+  {n:22,dom:"Valores no Local de Trabalho",dim:"Justiça Organizacional",inv:true},
+  {n:23,dom:"Personalidade",dim:"Autoeficácia",inv:true},
+  {n:24,dom:"Organização do Trabalho e Conteúdo",dim:"Significado do Trabalho",inv:true},
+  {n:25,dom:"Organização do Trabalho e Conteúdo",dim:"Significado do Trabalho",inv:true},
+  {n:26,dom:"Organização do Trabalho e Conteúdo",dim:"Compromisso face ao Local de Trabalho",inv:true},
+  {n:27,dom:"Interface Trabalho-Indivíduo",dim:"Satisfação com o trabalho",inv:true},
+  {n:28,dom:"Interface Trabalho-Indivíduo",dim:"Insegurança",inv:false},
+  {n:29,dom:"Saúde e Bem-Estar",dim:"Auto Avaliação da Saúde",inv:true},
+  {n:30,dom:"Interface Trabalho-Indivíduo",dim:"Conflito Trabalho-Família",inv:false},
+  {n:31,dom:"Interface Trabalho-Indivíduo",dim:"Conflito Trabalho-Família",inv:false},
+  {n:32,dom:"Saúde e Bem-Estar",dim:"Problema de sono",inv:false},
+  {n:33,dom:"Saúde e Bem-Estar",dim:"Burnout",inv:false},
+  {n:34,dom:"Saúde e Bem-Estar",dim:"Burnout",inv:false},
+  {n:35,dom:"Saúde e Bem-Estar",dim:"Stress",inv:false},
+  {n:36,dom:"Saúde e Bem-Estar",dim:"Stress",inv:false},
+  {n:37,dom:"Saúde e Bem-Estar",dim:"Sintomas Depressivos",inv:false},
+  {n:38,dom:"Comportamento Ofensivo",dim:"Comportamento Ofensivo",inv:false},
+  {n:39,dom:"Comportamento Ofensivo",dim:"Comportamento Ofensivo",inv:false},
+  {n:40,dom:"Comportamento Ofensivo",dim:"Comportamento Ofensivo",inv:false},
+  {n:41,dom:"Comportamento Ofensivo",dim:"Comportamento Ofensivo",inv:false},
 ];
-
-const DOMS = [
-  "Exigências Laborais","Organização do Trabalho e Conteúdo",
-  "Relações sociais e liderança","Valores no Local de Trabalho",
-  "Personalidade","Interface Trabalho-Indivíduo",
-  "Saúde e Bem-Estar","Comportamento Ofensivo"
-];
-
-function extrairNum(s) {
-  if (!s && s!==0) return null;
-  const m=String(s).trim().match(/^(\d)/);
-  if(m){const v=parseInt(m[1]);return v>=1&&v<=5?v:null;}
-  return null;
-}
-function toScore(idx,raw){const v=extrairNum(raw);if(v===null)return null;return Q[idx].inv?6-v:v;}
-function avg(arr){return arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;}
-const fmt=v=>(v!==null&&!isNaN(v))?v.toFixed(2):"—";
-function classif(m){if(m===null||isNaN(m))return null;if(m<=2.33)return"fav";if(m<=3.66)return"int";return"ris";}
+const DOMS=["Exigências Laborais","Organização do Trabalho e Conteúdo","Relações sociais e liderança","Valores no Local de Trabalho","Personalidade","Interface Trabalho-Indivíduo","Saúde e Bem-Estar","Comportamento Ofensivo"];
 const CL_TXT={fav:"Situação Favorável",int:"Situação Intermediária",ris:"Risco para Saúde"};
 const CL_COR={fav:"#22c55e",int:"#f59e0b",ris:"#ef4444"};
+
+function extrairNum(s){if(!s&&s!==0)return null;const m=String(s).trim().match(/^(\d)/);if(m){const v=parseInt(m[1]);return v>=1&&v<=5?v:null;}return null;}
+function toScore(i,r){const v=extrairNum(r);if(v===null)return null;return Q[i].inv?6-v:v;}
+function avg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;}
+const fmt=v=>(v!==null&&!isNaN(v))?v.toFixed(2):"—";
+function classif(m){if(m===null||isNaN(m))return null;if(m<=2.33)return"fav";if(m<=3.66)return"int";return"ris";}
 const corNum=m=>!m||isNaN(m)?"#aaa":m<=2.33?"#16a34a":m<=3.66?"#d97706":"#dc2626";
 
 function parseCSV(text){
   const sep=text.split(/\r?\n/)[0].split(";").length>text.split(/\r?\n/)[0].split(",").length?";":","
-  function parseRow(row){
-    const cols=[];let cur="",inQ=false;
-    for(let i=0;i<row.length;i++){
-      const c=row[i];
-      if(c==='"'){inQ=!inQ;}
-      else if(c===sep&&!inQ){cols.push(cur.replace(/^"|"$/g,"").trim());cur="";}
-      else cur+=c;
-    }
-    cols.push(cur.replace(/^"|"$/g,"").trim());
-    return cols;
+  function pr(row){const c=[];let cur="",q=false;for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='"'){q=!q;}else if(ch===sep&&!q){c.push(cur.replace(/^"|"$/g,"").trim());cur="";}else cur+=ch;}c.push(cur.replace(/^"|"$/g,"").trim());return c;}
+  const out=[];
+  for(const l of text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x)){
+    const c=pr(l);
+    if(!/^\d{2}\/\d{2}\/\d{4}/.test(c[0]||""))continue;
+    if(c.length<20)continue;
+    const r=Array.from({length:41},(_,q)=>extrairNum(c[5+q]||""));
+    if(r.filter(v=>v!==null).length<5)continue;
+    out.push({setor:(c[1]||"Não informado").trim(),funcao:(c[2]||"").trim(),sexo:(c[3]||"").trim(),turno:(c[4]||"").trim(),respostas:r,comentario:(c[46]||"").trim()});
   }
-  const novos=[];
-  for(const linha of text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l)){
-    const cols=parseRow(linha);
-    if(!/^\d{2}\/\d{2}\/\d{4}/.test(cols[0]||""))continue;
-    if(cols.length<20)continue;
-    const respostas=Array.from({length:41},(_,q)=>extrairNum(cols[5+q]||""));
-    if(respostas.filter(v=>v!==null).length<5)continue;
-    novos.push({
-      setor:(cols[1]||"Não informado").trim(),
-      funcao:(cols[2]||"").trim(),
-      sexo:(cols[3]||"").trim(),
-      turno:(cols[4]||"").trim(),
-      respostas,
-      comentario:(cols[46]||"").trim()
-    });
-  }
-  return novos;
+  return out;
 }
 
 function calcMedias(linhas){
   const ds={},dd={};
-  Q.forEach(q=>ds[q.dim]=[]);
-  DOMS.forEach(d=>dd[d]=[]);
-  (linhas||[]).forEach(l=>{
-    if(!l?.respostas)return;
-    Q.forEach((q,i)=>{const s=toScore(i,l.respostas[i]);if(s!==null){ds[q.dim].push(s);dd[q.dom].push(s);}});
-  });
+  Q.forEach(q=>ds[q.dim]=[]);DOMS.forEach(d=>dd[d]=[]);
+  (linhas||[]).forEach(l=>{if(!l?.respostas)return;Q.forEach((q,i)=>{const s=toScore(i,l.respostas[i]);if(s!==null){ds[q.dim].push(s);dd[q.dom].push(s);}});});
   const mDim={},mDom={};
-  Object.keys(ds).forEach(k=>mDim[k]=avg(ds[k]));
-  DOMS.forEach(k=>mDom[k]=avg(dd[k]));
+  Object.keys(ds).forEach(k=>mDim[k]=avg(ds[k]));DOMS.forEach(k=>mDom[k]=avg(dd[k]));
   return{mDim,mDom};
 }
 
-// ── ESTADO ───────────────────────────────────────────────────────────────────
-let dados=[],tabAtual="dashboard",filtroSetor="Todos";
-let modalSetor=null,copiado=false;
-let msgData=null,msgTimer=null;
+// Estado
+let dados=[],tabAtual="dashboard",filtroSetor="Todos",modalSetor=null,copiado=false,msgData=null,msgTimer=null;
 
-function showMsg(txt,ok=true){
-  msgData={txt,ok};render();
-  if(msgTimer)clearTimeout(msgTimer);
-  msgTimer=setTimeout(()=>{msgData=null;render();},6000);
-}
+function showMsg(txt,ok=true){msgData={txt,ok};render();if(msgTimer)clearTimeout(msgTimer);msgTimer=setTimeout(()=>{msgData=null;render();},6000);}
 
 function importar(inp){
   const file=inp.files[0];if(!file)return;
   const encs=["UTF-8","windows-1252","ISO-8859-1"];let idx=0;
-  function tryRead(){
-    const r=new FileReader();
-    r.onload=ev=>{
-      const novos=parseCSV(ev.target.result||"");
-      if(!novos.length&&idx<encs.length-1){idx++;tryRead();return;}
-      if(!novos.length){showMsg("⚠️ Nenhum dado encontrado. Verifique o arquivo.",false);return;}
-      dados=novos;filtroSetor="Todos";
-      const cc=dados.filter(r=>r.comentario?.length>3).length;
-      showMsg(`✅ ${dados.length} respondentes importados! ${cc} comentários encontrados.`,true);
-      render();
-    };
-    r.onerror=()=>{if(idx<encs.length-1){idx++;tryRead();}else showMsg("❌ Erro ao ler arquivo.",false);};
-    r.readAsText(file,encs[idx]);
-  }
-  tryRead();inp.value="";
-}
-
-function abrirModalIA(setor){
-  modalSetor=setor;
-  copiado=false;
-  render();
+  function go(){const r=new FileReader();r.onload=ev=>{const n=parseCSV(ev.target.result||"");if(!n.length&&idx<encs.length-1){idx++;go();return;}if(!n.length){showMsg("⚠️ Nenhum dado encontrado.",false);return;}dados=n;filtroSetor="Todos";showMsg(`✅ ${n.length} respondentes importados! ${n.filter(r=>r.comentario?.length>3).length} comentários.`);render();};r.onerror=()=>{if(idx<encs.length-1){idx++;go();}else showMsg("❌ Erro ao ler.",false);};r.readAsText(file,encs[idx]);}
+  go();inp.value="";
 }
 
 function fecharModal(){modalSetor=null;copiado=false;render();}
-
-function copiarPrompt(){
-  const el=document.getElementById("prompt-txt");
-  if(!el)return;
-  navigator.clipboard.writeText(el.value).then(()=>{
-    copiado=true;render();
-  }).catch(()=>{
-    el.select();document.execCommand("copy");
-    copiado=true;render();
-  });
-}
-
+function copiarPrompt(){const el=document.getElementById("pt");if(!el)return;navigator.clipboard.writeText(el.value).then(()=>{copiado=true;render();}).catch(()=>{el.select();document.execCommand("copy");copiado=true;render();});}
 function gerarPrompt(setor){
-  const sub=dados.filter(d=>d.setor===setor);
-  const coments=sub.map(r=>r.comentario).filter(c=>c&&c.trim().length>3);
-  const {mDom}=calcMedias(sub);
-
-  const mediasTxt=DOMS.map(dom=>{
-    const m=mDom[dom];
-    if(!m)return null;
-    const cl=classif(m);
-    return `  • ${dom}: ${fmt(m)} (${CL_TXT[cl]||"—"})`;
-  }).filter(Boolean).join("\n");
-
-  return `Você é especialista em saúde ocupacional. Analise os dados do setor "${setor}" do questionário COPSOQ II (Fatores de Risco Psicossocial no Trabalho).
-
-📊 MÉDIAS POR DOMÍNIO (escala 1,00–5,00 | menor = mais favorável):
-${mediasTxt}
-
-💬 COMENTÁRIOS DOS RESPONDENTES (${coments.length} no total):
-${coments.map((c,i)=>`${i+1}. "${c}"`).join("\n")}
-
-Por favor, faça uma análise completa com:
-1. **Resumo geral do setor**
-2. **Principais pontos de atenção** (domínios com risco)
-3. **Pontos positivos identificados**
-4. **Principais queixas dos comentários**
-5. **Sugestões de melhoria prioritárias**
-
-Responda em português brasileiro de forma clara e objetiva.`;
+  const sub=dados.filter(d=>d.setor===setor),c=sub.map(r=>r.comentario).filter(c=>c&&c.length>3);
+  const{mDom}=calcMedias(sub);
+  return`Você é especialista em saúde ocupacional. Analise o setor "${setor}" do questionário COPSOQ II.\n\n📊 MÉDIAS (1,00–5,00 | menor = mais favorável):\n${DOMS.map(d=>{const m=mDom[d];return m?`  • ${d}: ${fmt(m)} (${CL_TXT[classif(m)]})`:null;}).filter(Boolean).join("\n")}\n\n💬 COMENTÁRIOS (${c.length}):\n${c.map((x,i)=>`${i+1}. "${x}"`).join("\n")}\n\nFaça análise com:\n1. **Resumo geral**\n2. **Pontos de atenção**\n3. **Pontos positivos**\n4. **Principais queixas**\n5. **Sugestões de melhoria**\n\nResponda em português brasileiro.`;
 }
 
-// ── RENDER ───────────────────────────────────────────────────────────────────
+// ── GERADOR DE RELATÓRIO PDF ─────────────────────────────────────────────────
+function gerarRelatorio(){
+  if(!dados.length){showMsg("⚠️ Importe o CSV antes de exportar.",false);return;}
+  const target=filtroSetor==="Todos"?dados:dados.filter(d=>d.setor===filtroSetor);
+  const{mDim,mDom}=calcMedias(target);
+  const agora=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const tituloFiltro=filtroSetor==="Todos"?"Todos os setores":filtroSetor;
+
+  const contDom={};DOMS.forEach(d=>contDom[d]={F:0,I:0,R:0});
+  target.forEach(l=>{DOMS.forEach(dom=>{const vals=Q.filter(q=>q.dom===dom).map(q=>toScore(q.n-1,l.respostas[q.n-1])).filter(v=>v!==null);if(!vals.length)return;const cl=classif(avg(vals));if(cl==="fav")contDom[dom].F++;else if(cl==="int")contDom[dom].I++;else if(cl==="ris")contDom[dom].R++;});});
+
+  const porSetor=[...new Set(dados.map(d=>d.setor))].sort().map(s=>{
+    const sub=dados.filter(d=>d.setor===s);const{mDom:md}=calcMedias(sub);
+    return{setor:s,n:sub.length,md,coments:sub.map(r=>r.comentario).filter(c=>c&&c.length>3)};
+  });
+
+  const pb=cl=>cl?`<span class="p-badge p-${cl}">${CL_TXT[cl]}</span>`:`<span style="color:#aaa">—</span>`;
+  const pt=cl=>cl?`t-${cl}`:"";
+  const totalR=DOMS.reduce((a,d)=>a+contDom[d].R,0);
+  const totalI=DOMS.reduce((a,d)=>a+contDom[d].I,0);
+  const totalF=DOMS.reduce((a,d)=>a+contDom[d].F,0);
+
+  // PÁGINA 1 — Capa + Resumo + Domínios
+  const pag1=`<div class="p-page">
+    <div class="p-header">
+      <div>
+        <h1>Relatório COPSOQ II</h1>
+        <p>Avaliação dos Fatores de Risco Psicossocial no Trabalho</p>
+        <p style="margin-top:3px;">Filtro: <strong>${tituloFiltro}</strong> &nbsp;|&nbsp; <strong>${target.length} respondentes</strong></p>
+      </div>
+      <div class="p-meta"><div>Gerado em: ${agora}</div><div style="margin-top:3px;">Escala 1,00–5,00 | menor = mais favorável</div></div>
+    </div>
+
+    <div class="p-section">
+      <div class="p-section-title">Resumo Executivo</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:11px;">
+        <div style="background:#dcfce7;border-radius:5px;padding:9px;text-align:center;"><div style="font-size:20pt;font-weight:800;color:#16a34a;">${totalF}</div><div style="font-size:7.5pt;color:#166534;font-weight:600;">Classificações Favoráveis</div></div>
+        <div style="background:#fef9c3;border-radius:5px;padding:9px;text-align:center;"><div style="font-size:20pt;font-weight:800;color:#d97706;">${totalI}</div><div style="font-size:7.5pt;color:#92400e;font-weight:600;">Situações Intermediárias</div></div>
+        <div style="background:#fee2e2;border-radius:5px;padding:9px;text-align:center;"><div style="font-size:20pt;font-weight:800;color:#dc2626;">${totalR}</div><div style="font-size:7.5pt;color:#991b1b;font-weight:600;">Riscos para a Saúde</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div><p style="font-size:8pt;font-weight:700;color:#dc2626;margin-bottom:5px;">⚠️ Domínios em Risco:</p>
+          ${DOMS.filter(d=>classif(mDom[d])==="ris").length
+            ?`<ul style="padding-left:12px;">${DOMS.filter(d=>classif(mDom[d])==="ris").map(d=>`<li style="font-size:8.5pt;margin-bottom:3px;">${d}: <strong style="color:#dc2626">${fmt(mDom[d])}</strong></li>`).join("")}</ul>`
+            :`<p style="font-size:8.5pt;color:#16a34a;">Nenhum domínio em risco.</p>`}
+        </div>
+        <div><p style="font-size:8pt;font-weight:700;color:#16a34a;margin-bottom:5px;">✅ Domínios Favoráveis:</p>
+          ${DOMS.filter(d=>classif(mDom[d])==="fav").length
+            ?`<ul style="padding-left:12px;">${DOMS.filter(d=>classif(mDom[d])==="fav").map(d=>`<li style="font-size:8.5pt;margin-bottom:3px;">${d}: <strong style="color:#16a34a">${fmt(mDom[d])}</strong></li>`).join("")}</ul>`
+            :`<p style="font-size:8.5pt;color:#888;">Nenhum domínio favorável.</p>`}
+        </div>
+      </div>
+    </div>
+
+    <div class="p-section">
+      <div class="p-section-title">Resultado por Domínio</div>
+      <div class="p-dom-grid">
+        ${DOMS.map(dom=>{const m=mDom[dom],cl=classif(m),cor=cl?CL_COR[cl]:"#94a3b8";return`<div class="p-dom-card"><div class="p-dom-card-head" style="background:${cor};"><div class="p-dom-label">${dom}</div><div class="p-dom-avg">${fmt(m)}<span style="font-size:7pt;font-weight:400;opacity:.8;">/5,00</span></div></div><div class="p-dom-card-body"><span>${cl?CL_TXT[cl]:"—"}</span><span>✅${contDom[dom].F} 🟡${contDom[dom].I} 🔴${contDom[dom].R}</span></div></div>`;}).join("")}
+      </div>
+      <div class="p-section-title" style="margin-top:12px;">Distribuição das Classificações</div>
+      ${DOMS.map(dom=>{const{F,I,R}=contDom[dom],t=(F+I+R)||1;return`<div class="p-bar-wrap"><div class="p-bar-label">${dom}</div><div class="p-bar-track">${F>0?`<div class="p-bar-f" style="width:${F/t*100}%;">${F}</div>`:""}${I>0?`<div class="p-bar-i" style="width:${I/t*100}%;">${I}</div>`:""}${R>0?`<div class="p-bar-r" style="width:${R/t*100}%;">${R}</div>`:""}  </div></div>`;}).join("")}
+      <div class="p-legend"><span><span style="width:9px;height:9px;background:#22c55e;display:inline-block;border-radius:2px;margin-right:3px;"></span>Situação Favorável</span><span><span style="width:9px;height:9px;background:#f59e0b;display:inline-block;border-radius:2px;margin-right:3px;"></span>Situação Intermediária</span><span><span style="width:9px;height:9px;background:#ef4444;display:inline-block;border-radius:2px;margin-right:3px;"></span>Risco para a Saúde</span></div>
+    </div>
+    <div class="p-footer"><span>COPSOQ II — Fatores de Risco Psicossocial no Trabalho</span><span>Página 1 de 4</span></div>
+  </div>`;
+
+  // PÁGINA 2 — Dimensões
+  const pag2=`<div class="p-page">
+    <div class="p-header"><div><h1>Resultado por Dimensão</h1><p>${tituloFiltro} — ${target.length} respondentes</p></div><div class="p-meta">${agora}</div></div>
+    <div class="p-section">
+      <div class="p-section-title">Médias por Dimensão</div>
+      <table class="p-table"><thead><tr><th>Dimensão</th><th>Domínio</th><th class="c">Questões</th><th class="c">Média</th><th class="c">Classificação</th></tr></thead><tbody>
+        ${[...new Set(Q.map(q=>q.dim))].map((dim,i)=>{const qs=Q.filter(q=>q.dim===dim),m=mDim[dim],cl=classif(m);return`<tr><td>${dim}</td><td style="color:#666;font-size:8pt;">${qs[0].dom}</td><td class="c" style="font-size:8pt;">${qs.map(q=>q.n).join(", ")}</td><td class="c"><strong class="${pt(cl)}">${fmt(m)}</strong></td><td class="c">${pb(cl)}</td></tr>`;}).join("")}
+      </tbody></table>
+      <div style="margin-top:8px;padding:7px;background:#f0f9ff;border-radius:5px;border:1px solid #bae6fd;font-size:8pt;"><strong>Critério:</strong><span style="color:#16a34a;margin-left:7px;">■ Favorável ≤2,33</span><span style="color:#d97706;margin-left:7px;">■ Intermediária 2,34–3,66</span><span style="color:#dc2626;margin-left:7px;">■ Risco &gt;3,66</span></div>
+    </div>
+    <div class="p-footer"><span>COPSOQ II — Fatores de Risco Psicossocial no Trabalho</span><span>Página 2 de 4</span></div>
+  </div>`;
+
+  // PÁGINA 3 — Por setor
+  const pag3=`<div class="p-page">
+    <div class="p-header"><div><h1>Resultado por Setor</h1><p>Comparativo entre setores — ${dados.length} respondentes totais</p></div><div class="p-meta">${agora}</div></div>
+    <div class="p-section">
+      <div class="p-section-title">Médias por Domínio — Detalhamento por Setor</div>
+      ${porSetor.map(({setor,n,md})=>`<div class="p-setor-block"><div class="p-setor-head"><h3>🏢 ${setor}</h3><span>${n} respondente${n!==1?"s":""}</span></div><table class="p-table" style="margin:0;"><thead><tr><th>Domínio</th><th class="c">Média</th><th class="c">Classificação</th></tr></thead><tbody>${DOMS.map(dom=>{const m=md[dom],cl=classif(m);return`<tr><td>${dom}</td><td class="c"><strong class="${pt(cl)}">${fmt(m)}</strong></td><td class="c">${pb(cl)}</td></tr>`;}).join("")}</tbody></table></div>`).join("")}
+    </div>
+    <div class="p-footer"><span>COPSOQ II — Fatores de Risco Psicossocial no Trabalho</span><span>Página 3 de 4</span></div>
+  </div>`;
+
+  // PÁGINA 4 — Comentários
+  const totalC=dados.filter(r=>r.comentario?.length>3).length;
+  const pag4=`<div class="p-page">
+    <div class="p-header"><div><h1>Questões Abertas</h1><p>Comentários dos respondentes — ${totalC} no total</p></div><div class="p-meta">${agora}</div></div>
+    <div class="p-section">
+      <div class="p-section-title">Comentários por Setor</div>
+      ${porSetor.map(({setor,coments})=>{
+        const v=coments.filter(c=>c&&c.trim().length>3);
+        return`<div style="margin-bottom:13px;"><p style="font-size:9pt;font-weight:700;color:#1e3a5f;margin-bottom:5px;">💬 ${setor} <span style="font-weight:400;color:#888;font-size:8pt;">(${v.length} comentário${v.length!==1?"s":""})</span></p>${v.length===0?`<p style="color:#aaa;font-style:italic;font-size:8pt;">Nenhum comentário.</p>`:v.map((c,i)=>`<div class="p-comentario"><span style="color:#aaa;font-size:7.5pt;margin-right:5px;">#${i+1}</span>${c}</div>`).join("")}</div>`;
+      }).join("")}
+    </div>
+    <div class="p-footer"><span>COPSOQ II — Fatores de Risco Psicossocial no Trabalho</span><span>Página 4 de 4</span></div>
+  </div>`;
+
+  document.getElementById("relatorio-pdf").innerHTML=pag1+pag2+pag3+pag4;
+  setTimeout(()=>window.print(),200);
+}
+
+// ── RENDER PRINCIPAL ─────────────────────────────────────────────────────────
 function render(){
   const filtrados=filtroSetor==="Todos"?dados:dados.filter(d=>d.setor===filtroSetor);
   const{mDim,mDom}=calcMedias(filtrados);
   const setores=["Todos",...[...new Set(dados.map(d=>d.setor))].sort()];
-
-  const contDom={};
-  DOMS.forEach(d=>contDom[d]={F:0,I:0,R:0});
-  filtrados.forEach(l=>{
-    DOMS.forEach(dom=>{
-      const vals=Q.filter(q=>q.dom===dom).map(q=>toScore(q.n-1,l.respostas[q.n-1])).filter(v=>v!==null);
-      if(!vals.length)return;
-      const cl=classif(avg(vals));
-      if(cl==="fav")contDom[dom].F++;
-      else if(cl==="int")contDom[dom].I++;
-      else if(cl==="ris")contDom[dom].R++;
-    });
-  });
-
-  const porSetor=[...new Set(dados.map(d=>d.setor))].sort().map(s=>{
-    const sub=dados.filter(d=>d.setor===s);
-    const{mDom}=calcMedias(sub);
-    const coments=sub.map(r=>r.comentario).filter(c=>c&&c.length>3);
-    return{setor:s,n:sub.length,mDom,coments};
-  });
-
+  const contDom={};DOMS.forEach(d=>contDom[d]={F:0,I:0,R:0});
+  filtrados.forEach(l=>{DOMS.forEach(dom=>{const vals=Q.filter(q=>q.dom===dom).map(q=>toScore(q.n-1,l.respostas[q.n-1])).filter(v=>v!==null);if(!vals.length)return;const cl=classif(avg(vals));if(cl==="fav")contDom[dom].F++;else if(cl==="int")contDom[dom].I++;else if(cl==="ris")contDom[dom].R++;});});
+  const porSetor=[...new Set(dados.map(d=>d.setor))].sort().map(s=>{const sub=dados.filter(d=>d.setor===s);const{mDom}=calcMedias(sub);return{setor:s,n:sub.length,mDom,coments:sub.map(r=>r.comentario).filter(c=>c&&c.length>3)};});
   const semDados=filtrados.length===0;
   const TABS=[["dashboard","📊 Dashboard"],["dimensoes","📐 Dimensões"],["dominios","🏷️ Domínios"],["setores","🏢 Por Setor"],["abertas","💬 Questões Abertas"],["dados","📋 Dados"]];
-
   const badge=cl=>cl?`<span class="badge ${cl}">${CL_TXT[cl]}</span>`:`<span style="color:#aaa">—</span>`;
-
-  const barStacked=(dom)=>{
-    const{F,I,R}=contDom[dom],t=(F+I+R)||1;
-    return`<div style="margin-bottom:10px;">
-      <div style="font-size:12px;color:#444;margin-bottom:3px;font-weight:500;">${dom}</div>
-      <div style="display:flex;height:22px;border-radius:4px;overflow:hidden;background:#e2e8f0;">
-        ${F>0?`<div style="width:${F/t*100}%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:700;">${F}</div>`:""}
-        ${I>0?`<div style="width:${I/t*100}%;background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:700;">${I}</div>`:""}
-        ${R>0?`<div style="width:${R/t*100}%;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:700;">${R}</div>`:""}
-      </div>
-    </div>`;
-  };
-
-  const barMedia=(dom,m)=>{
-    if(!m)return"";
-    const cl=classif(m),cor=CL_COR[cl]||"#94a3b8";
-    return`<div style="margin-bottom:10px;">
-      <div style="font-size:12px;color:#444;margin-bottom:3px;font-weight:500;">${dom}</div>
-      <div style="background:#e2e8f0;border-radius:4px;height:22px;">
-        <div style="width:${((m-1)/4*100).toFixed(1)}%;background:${cor};height:22px;border-radius:4px;display:flex;align-items:center;padding-left:8px;min-width:44px;">
-          <span style="font-size:11px;color:white;font-weight:700;">${fmt(m)}</span>
-        </div>
-      </div>
-    </div>`;
-  };
+  const barS=(dom)=>{const{F,I,R}=contDom[dom],t=(F+I+R)||1;return`<div style="margin-bottom:10px;"><div style="font-size:12px;color:#444;margin-bottom:3px;font-weight:500;">${dom}</div><div style="display:flex;height:22px;border-radius:4px;overflow:hidden;background:#e2e8f0;">${F>0?`<div style="width:${F/t*100}%;background:#22c55e;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:700;">${F}</div>`:""}${I>0?`<div style="width:${I/t*100}%;background:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:700;">${I}</div>`:""}${R>0?`<div style="width:${R/t*100}%;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:700;">${R}</div>`:""}  </div></div>`;};
+  const barM=(dom)=>{const m=mDom[dom];if(!m)return"";const cl=classif(m),cor=CL_COR[cl]||"#94a3b8";return`<div style="margin-bottom:10px;"><div style="font-size:12px;color:#444;margin-bottom:3px;font-weight:500;">${dom}</div><div style="background:#e2e8f0;border-radius:4px;height:22px;"><div style="width:${((m-1)/4*100).toFixed(1)}%;background:${cor};height:22px;border-radius:4px;display:flex;align-items:center;padding-left:8px;min-width:44px;"><span style="font-size:11px;color:white;font-weight:700;">${fmt(m)}</span></div></div></div>`;};
 
   let content="";
-
-  // DASHBOARD
   if(tabAtual==="dashboard"&&!semDados){
-    const cards=DOMS.map(dom=>{
-      const m=mDom[dom],cl=classif(m),cor=cl?CL_COR[cl]:"#94a3b8";
-      return`<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);">
-        <div style="background:${cor};color:white;padding:10px 14px;">
-          <div style="font-size:10px;opacity:.85;margin-bottom:2px;font-weight:600;text-transform:uppercase;">${dom}</div>
-          <div style="font-size:28px;font-weight:800;line-height:1;">${fmt(m)}<span style="font-size:11px;font-weight:400;opacity:.8;">/5,00</span></div>
-        </div>
-        <div style="padding:8px 14px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:10px;font-weight:600;color:#555;">${cl?CL_TXT[cl]:"Sem dados"}</span>
-          <span style="font-size:10px;color:#888;">✅${contDom[dom].F} 🟡${contDom[dom].I} 🔴${contDom[dom].R}</span>
-        </div>
-      </div>`;
-    }).join("");
-    content=`
-      <div class="grid">${cards}</div>
-      <div class="card">
-        <h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Distribuição por Classificação</h3>
-        ${DOMS.map(dom=>barStacked(dom)).join("")}
-        <div style="display:flex;gap:14px;margin-top:12px;font-size:12px;">
-          <span style="color:#22c55e;font-weight:600;">● Situação Favorável</span>
-          <span style="color:#f59e0b;font-weight:600;">● Situação Intermediária</span>
-          <span style="color:#ef4444;font-weight:600;">● Risco para Saúde</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Média por Domínio <span style="font-weight:400;color:#888;font-size:12px;">(1,00–5,00 | menor = mais favorável)</span></h3>
-        ${DOMS.map(dom=>barMedia(dom,mDom[dom])).join("")}
-      </div>`;
+    content=`<div class="grid">${DOMS.map(dom=>{const m=mDom[dom],cl=classif(m),cor=cl?CL_COR[cl]:"#94a3b8";return`<div style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);"><div style="background:${cor};color:white;padding:10px 14px;"><div style="font-size:10px;opacity:.85;margin-bottom:2px;font-weight:600;text-transform:uppercase;">${dom}</div><div style="font-size:28px;font-weight:800;line-height:1;">${fmt(m)}<span style="font-size:11px;font-weight:400;opacity:.8;">/5,00</span></div></div><div style="padding:8px 14px;display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;font-weight:600;color:#555;">${cl?CL_TXT[cl]:"Sem dados"}</span><span style="font-size:10px;color:#888;">✅${contDom[dom].F} 🟡${contDom[dom].I} 🔴${contDom[dom].R}</span></div></div>`;}).join("")}</div>
+    <div class="card"><h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Distribuição por Classificação</h3>${DOMS.map(d=>barS(d)).join("")}<div style="display:flex;gap:14px;margin-top:12px;font-size:12px;"><span style="color:#22c55e;font-weight:600;">● Situação Favorável</span><span style="color:#f59e0b;font-weight:600;">● Situação Intermediária</span><span style="color:#ef4444;font-weight:600;">● Risco para Saúde</span></div></div>
+    <div class="card"><h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Média por Domínio <span style="font-weight:400;color:#888;font-size:12px;">(1,00–5,00 | menor = mais favorável)</span></h3>${DOMS.map(d=>barM(d)).join("")}</div>`;
   }
-
-  // DIMENSÕES
   if(tabAtual==="dimensoes"&&!semDados){
-    const rows=[...new Set(Q.map(q=>q.dim))].map((dim,i)=>{
-      const qs=Q.filter(q=>q.dim===dim),m=mDim[dim],cl=classif(m);
-      return`<tr style="background:${i%2===0?"#f8fafc":"white"}">
-        <td style="font-weight:500;">${dim}</td>
-        <td style="color:#666;font-size:11px;">${qs[0].dom}</td>
-        <td style="text-align:center;color:#888;font-size:11px;">${qs.map(q=>q.n).join(", ")}</td>
-        <td style="text-align:center;font-weight:700;color:${corNum(m)};">${fmt(m)}</td>
-        <td style="text-align:center;">${badge(cl)}</td>
-      </tr>`;
-    }).join("");
-    content=`<div class="card">
-      <h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Resultado por Dimensão</h3>
-      <div style="overflow-x:auto;">
-        <table><thead><tr>
-          <th>Dimensão</th><th>Domínio</th>
-          <th style="text-align:center;">Questões</th>
-          <th style="text-align:center;">Média</th>
-          <th style="text-align:center;">Classificação</th>
-        </tr></thead><tbody>${rows}</tbody></table>
-      </div>
-      <div style="margin-top:12px;padding:10px;background:#f0f9ff;border-radius:8px;border:1px solid #bae6fd;font-size:12px;">
-        <strong>Escala 1,00–5,00 | menor = mais favorável:</strong>
-        <span style="color:#16a34a;margin-left:8px;">■ Favorável ≤2,33</span>
-        <span style="color:#d97706;margin-left:8px;">■ Intermediária 2,34–3,66</span>
-        <span style="color:#dc2626;margin-left:8px;">■ Risco &gt;3,66</span>
-      </div>
-    </div>`;
+    content=`<div class="card"><h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Resultado por Dimensão</h3><div style="overflow-x:auto;"><table><thead><tr><th>Dimensão</th><th>Domínio</th><th style="text-align:center;">Questões</th><th style="text-align:center;">Média</th><th style="text-align:center;">Classificação</th></tr></thead><tbody>${[...new Set(Q.map(q=>q.dim))].map((dim,i)=>{const qs=Q.filter(q=>q.dim===dim),m=mDim[dim],cl=classif(m);return`<tr style="background:${i%2===0?"#f8fafc":"white"}"><td style="font-weight:500;">${dim}</td><td style="color:#666;font-size:11px;">${qs[0].dom}</td><td style="text-align:center;color:#888;font-size:11px;">${qs.map(q=>q.n).join(", ")}</td><td style="text-align:center;font-weight:700;color:${corNum(m)};">${fmt(m)}</td><td style="text-align:center;">${badge(cl)}</td></tr>`;}).join("")}</tbody></table></div><div style="margin-top:12px;padding:10px;background:#f0f9ff;border-radius:8px;border:1px solid #bae6fd;font-size:12px;"><strong>Escala 1,00–5,00 | menor = mais favorável:</strong><span style="color:#16a34a;margin-left:8px;">■ Favorável ≤2,33</span><span style="color:#d97706;margin-left:8px;">■ Intermediária 2,34–3,66</span><span style="color:#dc2626;margin-left:8px;">■ Risco &gt;3,66</span></div></div>`;
   }
-
-  // DOMÍNIOS
   if(tabAtual==="dominios"&&!semDados){
-    const rows=DOMS.map((dom,i)=>{
-      const m=mDom[dom],cl=classif(m),qs=Q.filter(q=>q.dom===dom).map(q=>q.n);
-      return`<tr style="background:${i%2===0?"#f8fafc":"white"}">
-        <td style="font-weight:600;">${dom}</td>
-        <td style="text-align:center;color:#888;font-size:11px;">${qs.join(", ")}</td>
-        <td style="text-align:center;color:#16a34a;font-weight:700;">${contDom[dom].F}</td>
-        <td style="text-align:center;color:#d97706;font-weight:700;">${contDom[dom].I}</td>
-        <td style="text-align:center;color:#dc2626;font-weight:700;">${contDom[dom].R}</td>
-        <td style="text-align:center;font-weight:800;font-size:15px;color:${corNum(m)};">${fmt(m)}</td>
-        <td style="text-align:center;">${badge(cl)}</td>
-      </tr>`;
-    }).join("");
-    content=`<div class="card">
-      <h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Resultado por Domínio</h3>
-      <div style="overflow-x:auto;">
-        <table><thead><tr>
-          <th>Domínio</th>
-          <th style="text-align:center;">Questões</th>
-          <th style="text-align:center;">✅ Favorável</th>
-          <th style="text-align:center;">🟡 Intermediária</th>
-          <th style="text-align:center;">🔴 Risco</th>
-          <th style="text-align:center;">Média</th>
-          <th style="text-align:center;">Classificação</th>
-        </tr></thead><tbody>${rows}</tbody></table>
-      </div>
-    </div>`;
+    content=`<div class="card"><h3 style="margin:0 0 14px;color:#1e3a5f;font-size:14px;font-weight:700;">Resultado por Domínio</h3><div style="overflow-x:auto;"><table><thead><tr><th>Domínio</th><th style="text-align:center;">Questões</th><th style="text-align:center;">✅</th><th style="text-align:center;">🟡</th><th style="text-align:center;">🔴</th><th style="text-align:center;">Média</th><th style="text-align:center;">Classificação</th></tr></thead><tbody>${DOMS.map((dom,i)=>{const m=mDom[dom],cl=classif(m),qs=Q.filter(q=>q.dom===dom).map(q=>q.n);return`<tr style="background:${i%2===0?"#f8fafc":"white"}"><td style="font-weight:600;">${dom}</td><td style="text-align:center;color:#888;font-size:11px;">${qs.join(", ")}</td><td style="text-align:center;color:#16a34a;font-weight:700;">${contDom[dom].F}</td><td style="text-align:center;color:#d97706;font-weight:700;">${contDom[dom].I}</td><td style="text-align:center;color:#dc2626;font-weight:700;">${contDom[dom].R}</td><td style="text-align:center;font-weight:800;font-size:15px;color:${corNum(m)};">${fmt(m)}</td><td style="text-align:center;">${badge(cl)}</td></tr>`;}).join("")}</tbody></table></div></div>`;
   }
-
-  // POR SETOR
   if(tabAtual==="setores"){
-    content=!dados.length
-      ?`<div class="card" style="text-align:center;color:#854d0e;">⚠️ Importe o CSV primeiro.</div>`
-      :porSetor.map(({setor,n,mDom:md})=>{
-        const rows=DOMS.map((dom,i)=>{
-          const m=md[dom],cl=classif(m);
-          return`<tr style="background:${i%2===0?"#f8fafc":"white"}">
-            <td style="font-weight:500;">${dom}</td>
-            <td style="text-align:center;font-weight:700;color:${corNum(m)};">${fmt(m)}</td>
-            <td style="text-align:center;">${badge(cl)}</td>
-          </tr>`;
-        }).join("");
-        return`<div class="card">
-          <h3 style="margin:0 0 12px;color:#1e3a5f;display:flex;justify-content:space-between;align-items:center;">
-            <span>🏢 ${setor}</span>
-            <span style="font-size:13px;color:#888;font-weight:400;">${n} respondente${n!==1?"s":""}</span>
-          </h3>
-          <table><thead><tr>
-            <th>Domínio</th><th style="text-align:center;">Média</th><th style="text-align:center;">Classificação</th>
-          </tr></thead><tbody>${rows}</tbody></table>
-        </div>`;
-      }).join("");
+    content=!dados.length?`<div class="card" style="text-align:center;color:#854d0e;padding:24px;">⚠️ Importe o CSV primeiro.</div>`:porSetor.map(({setor,n,mDom:md})=>`<div class="card"><h3 style="margin:0 0 12px;color:#1e3a5f;display:flex;justify-content:space-between;align-items:center;"><span>🏢 ${setor}</span><span style="font-size:13px;color:#888;font-weight:400;">${n} respondente${n!==1?"s":""}</span></h3><table><thead><tr><th>Domínio</th><th style="text-align:center;">Média</th><th style="text-align:center;">Classificação</th></tr></thead><tbody>${DOMS.map((dom,i)=>{const m=md[dom],cl=classif(m);return`<tr style="background:${i%2===0?"#f8fafc":"white"}"><td style="font-weight:500;">${dom}</td><td style="text-align:center;font-weight:700;color:${corNum(m)};">${fmt(m)}</td><td style="text-align:center;">${badge(cl)}</td></tr>`;}).join("")}</tbody></table></div>`).join("");
   }
-
-  // QUESTÕES ABERTAS
   if(tabAtual==="abertas"){
-    if(!dados.length){
-      content=`<div class="card" style="text-align:center;color:#854d0e;">⚠️ Importe o CSV primeiro.</div>`;
-    } else {
-      // Instrução de uso
-      const instrucao=`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.7;color:#1e40af;">
-        <strong>🤖 Como usar a análise por IA:</strong><br>
-        1. Clique em <strong>"📋 Copiar para Claude"</strong> no setor desejado<br>
-        2. Abra o <strong>Claude (claude.ai)</strong> em outra aba<br>
-        3. Cole o texto copiado e envie — Claude fará a análise completa!
-      </div>`;
-
-      content=instrucao+porSetor.map(({setor,coments})=>{
-        const validos=coments.filter(c=>c&&c.trim().length>3);
-        return`<div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-            <h3 style="margin:0;color:#1e3a5f;font-size:14px;">
-              💬 ${setor}
-              <span style="font-size:12px;color:#888;font-weight:400;">(${validos.length} comentário${validos.length!==1?"s":""})</span>
-            </h3>
-            ${validos.length>0?`<button class="btn-ai" onclick="abrirModalIA('${setor.replace(/'/g,"\\'")}')">📋 Copiar para Claude</button>`:""}
-          </div>
-          ${validos.length===0
-            ?`<p style="color:#aaa;font-style:italic;font-size:13px;">Nenhum comentário neste setor.</p>`
-            :`<div style="max-height:260px;overflow-y:auto;">
-              ${validos.map((c,i)=>`<div style="padding:9px 12px;background:${i%2===0?"#f8fafc":"white"};border-radius:6px;margin-bottom:3px;font-size:13px;line-height:1.6;border-left:3px solid #c4b5fd;">
-                <span style="color:#aaa;font-size:11px;margin-right:8px;">#${i+1}</span>${c}
-              </div>`).join("")}
-            </div>`
-          }
-        </div>`;
-      }).join("");
-    }
+    if(!dados.length)content=`<div class="card" style="text-align:center;color:#854d0e;padding:24px;">⚠️ Importe o CSV primeiro.</div>`;
+    else content=`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.7;color:#1e40af;"><strong>🤖 Como usar a análise por IA:</strong><br>1. Clique em <strong>"📋 Copiar para Claude"</strong><br>2. Abra o <strong><a href="https://claude.ai" target="_blank" style="color:#7c3aed;">claude.ai</a></strong> em outra aba<br>3. Cole e envie!</div>`+porSetor.map(({setor,coments})=>{const v=coments.filter(c=>c&&c.length>3);return`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;"><h3 style="margin:0;color:#1e3a5f;font-size:14px;">💬 ${setor} <span style="font-size:12px;color:#888;font-weight:400;">(${v.length} comentário${v.length!==1?"s":""})</span></h3>${v.length>0?`<button class="btn-ai" onclick="modalSetor='${setor.replace(/'/g,"\\'")}';copiado=false;render()">📋 Copiar para Claude</button>`:""}</div>${v.length===0?`<p style="color:#aaa;font-style:italic;font-size:13px;">Nenhum comentário neste setor.</p>`:`<div style="max-height:260px;overflow-y:auto;">${v.map((c,i)=>`<div style="padding:9px 12px;background:${i%2===0?"#f8fafc":"white"};border-radius:6px;margin-bottom:3px;font-size:13px;line-height:1.6;border-left:3px solid #c4b5fd;"><span style="color:#aaa;font-size:11px;margin-right:8px;">#${i+1}</span>${c}</div>`).join("")}</div>`}</div>`;}).join("");
   }
-
-  // DADOS
   if(tabAtual==="dados"){
-    content=!dados.length
-      ?`<div class="card" style="text-align:center;color:#aaa;padding:40px;">Nenhum dado importado.</div>`
-      :`<div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <h3 style="margin:0;color:#1e3a5f;font-size:14px;font-weight:700;">📋 Dados (${dados.length} respondentes)</h3>
-          <button class="btn-red" onclick="dados=[];filtroSetor='Todos';render()">🗑️ Limpar</button>
-        </div>
-        <div style="overflow-x:auto;">
-          <table style="font-size:11px;">
-            <thead><tr>
-              <th>#</th><th>Setor</th><th>Função</th><th>Sexo</th>
-              ${Array(41).fill(0).map((_,i)=>`<th style="text-align:center;min-width:26px;">Q${i+1}</th>`).join("")}
-              <th>Comentário</th>
-            </tr></thead>
-            <tbody>${dados.map((l,r)=>`<tr style="background:${r%2===0?"#f8fafc":"white"}">
-              <td style="color:#888;font-weight:600;">${r+1}</td>
-              <td style="white-space:nowrap;">${l.setor}</td>
-              <td style="font-size:10px;white-space:nowrap;">${l.funcao}</td>
-              <td>${l.sexo}</td>
-              ${l.respostas.map((v,c)=>{const s=toScore(c,v);const bg=s===null?"white":s<=2.33?"#dcfce7":s<=3.66?"#fef9c3":"#fee2e2";return`<td style="background:${bg};text-align:center;">${v!==null?v:"—"}</td>`;}).join("")}
-              <td style="max-width:130px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.comentario}">${l.comentario||"—"}</td>
-            </tr>`).join("")}</tbody>
-          </table>
-        </div>
-      </div>`;
+    content=!dados.length?`<div class="card" style="text-align:center;color:#aaa;padding:40px;">Nenhum dado importado.</div>`:`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><h3 style="margin:0;color:#1e3a5f;font-size:14px;font-weight:700;">📋 Dados (${dados.length} respondentes)</h3><button class="btn-red" onclick="dados=[];filtroSetor='Todos';render()">🗑️ Limpar</button></div><div style="overflow-x:auto;"><table style="font-size:11px;"><thead><tr><th>#</th><th>Setor</th><th>Função</th><th>Sexo</th>${Array(41).fill(0).map((_,i)=>`<th style="text-align:center;min-width:26px;">Q${i+1}</th>`).join("")}<th>Comentário</th></tr></thead><tbody>${dados.map((l,r)=>`<tr style="background:${r%2===0?"#f8fafc":"white"}"><td style="color:#888;font-weight:600;">${r+1}</td><td style="white-space:nowrap;">${l.setor}</td><td style="font-size:10px;white-space:nowrap;">${l.funcao}</td><td>${l.sexo}</td>${l.respostas.map((v,c)=>{const s=toScore(c,v);const bg=s===null?"white":s<=2.33?"#dcfce7":s<=3.66?"#fef9c3":"#fee2e2";return`<td style="background:${bg};text-align:center;">${v!==null?v:"—"}</td>`;}).join("")}<td style="max-width:130px;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${l.comentario}">${l.comentario||"—"}</td></tr>`).join("")}</tbody></table></div></div>`;
   }
 
-  // AVISO SEM DADOS
-  const aviso=semDados&&tabAtual!=="dados"
-    ?`<div style="background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:24px;text-align:center;margin-bottom:16px;">
-      <p style="color:#854d0e;font-size:15px;margin:0;">⚠️ Importe o CSV para começar — clique em <strong>📂 Importar CSV</strong></p>
-      <p style="color:#92400e;font-size:12px;margin:8px 0 0;">Use o arquivo CSV exportado diretamente do Google Forms.</p>
-    </div>`:"";
-
-  // MODAL IA
-  const promptTxt = modalSetor ? gerarPrompt(modalSetor) : "";
-  const modal = modalSetor ? `<div class="modal-bg" onclick="if(event.target===this)fecharModal()">
-    <div class="modal">
-      <h2>🤖 Analisar com IA — ${modalSetor}</h2>
-      <p style="color:#555;font-size:13px;margin-bottom:12px;line-height:1.6;">
-        O texto abaixo contém os dados e comentários do setor prontos para análise.<br>
-        <strong>Copie, abra o <a href="https://claude.ai" target="_blank" style="color:#7c3aed;">claude.ai</a> e cole lá!</strong>
-      </p>
-      <textarea id="prompt-txt" rows="14" readonly style="font-size:11px;line-height:1.5;">${promptTxt.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</textarea>
-      ${copiado?`<div class="copy-ok">✅ Texto copiado! Agora cole no Claude.</div>`:""}
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;">
-        <button class="btn-ghost" onclick="fecharModal()">Fechar</button>
-        <a href="https://claude.ai" target="_blank" style="background:#1e3a5f;color:white;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">🔗 Abrir Claude</a>
-        <button class="btn-purple" onclick="copiarPrompt()">📋 Copiar texto</button>
-      </div>
-    </div>
-  </div>` : "";
-
+  const aviso=semDados&&tabAtual!=="dados"?`<div style="background:#fef9c3;border:1px solid #fde047;border-radius:12px;padding:24px;text-align:center;margin-bottom:16px;"><p style="color:#854d0e;font-size:15px;margin:0;">⚠️ Importe o CSV para começar — clique em <strong>📂 Importar CSV</strong></p></div>`:"";
+  const promptTxt=modalSetor?gerarPrompt(modalSetor):"";
+  const modal=modalSetor?`<div class="modal-bg" onclick="if(event.target===this)fecharModal()"><div class="modal"><h2>🤖 Analisar com IA — ${modalSetor}</h2><p style="color:#555;font-size:13px;margin-bottom:12px;line-height:1.6;">Copie o texto, abra o <a href="https://claude.ai" target="_blank" style="color:#7c3aed;">claude.ai</a> e cole lá!</p><textarea id="pt" rows="13" readonly style="font-size:11px;line-height:1.5;">${promptTxt.replace(/</g,"&lt;").replace(/>/g,"&gt;")}</textarea>${copiado?`<div class="copy-ok">✅ Copiado! Agora cole no Claude.</div>`:""}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap;"><button class="btn-ghost" onclick="fecharModal()">Fechar</button><a href="https://claude.ai" target="_blank" style="background:#1e3a5f;color:white;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px;text-decoration:none;">🔗 Abrir Claude</a><button class="btn-purple" onclick="copiarPrompt()">📋 Copiar texto</button></div></div></div>`:"";
   const setorOpts=setores.map(s=>`<option${s===filtroSetor?" selected":""}>${s}</option>`).join("");
   const tabBtns=TABS.map(([id,lb])=>`<button class="tab-btn${tabAtual===id?" active":""}" onclick="tabAtual='${id}';render()">${lb}</button>`).join("");
 
-  document.getElementById("app").innerHTML=`
-    ${modal}
+  document.getElementById("app").innerHTML=`${modal}
     <div style="background:linear-gradient(135deg,#1e3a5f,#2d6a9f);color:white;padding:14px 20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
@@ -512,6 +345,7 @@ function render(){
           <button class="btn-green" onclick="document.getElementById('fi').click()">📂 Importar CSV</button>
           <input id="fi" type="file" accept=".csv" style="display:none;" onchange="importar(this)"/>
           ${setores.length>1?`<select onchange="filtroSetor=this.value;render()">${setorOpts}</select>`:""}
+          ${dados.length>0?`<button class="btn-pdf" onclick="gerarRelatorio()">🖨️ Exportar PDF</button>`:""}
           ${dados.length>0?`<button class="btn-red" onclick="dados=[];filtroSetor='Todos';render()">🗑️ Limpar</button>`:""}
         </div>
       </div>
@@ -519,10 +353,7 @@ function render(){
     </div>
     <div style="display:flex;gap:2px;padding:8px 16px 0;background:white;border-bottom:2px solid #e2e8f0;overflow-x:auto;">${tabBtns}</div>
     <div style="padding:16px;">${aviso}${content}</div>
-    <div style="text-align:center;padding:14px;color:#94a3b8;font-size:11px;">
-      COPSOQ II • Escala 1,00–5,00 • Favorável ≤2,33 | Intermediária 2,34–3,66 | Risco &gt;3,66
-    </div>
-  `;
+    <div style="text-align:center;padding:14px;color:#94a3b8;font-size:11px;">COPSOQ II • Escala 1,00–5,00 • Favorável ≤2,33 | Intermediária 2,34–3,66 | Risco &gt;3,66</div>`;
 }
 
 render();
